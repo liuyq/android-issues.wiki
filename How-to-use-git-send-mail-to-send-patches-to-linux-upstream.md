@@ -31,7 +31,7 @@
    - run git send-email for check
      ```sh
      $ git send-email --suppress-cc=all --to=yongqin@linaro.org --cc=yongqin.liu@linaro.org tested-by/ --in-reply-to=CAMSo37WW9veYH6=tHqUR2pa_7YX1UuzHqLBHit60P2QyzQmCEw@mail.gmail.com --thread --no-chain-reply-to
-    ```
+     ```
 3. use git format-patch to generate the patches
    ```sh
    $ git format-patch --cover-letter -o outgoing/
