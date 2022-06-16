@@ -41,5 +41,7 @@
    more examples on [git send-email](https://www.freedesktop.org/wiki/Software/PulseAudio/HowToUseGitSendEmail/)
 
 4. tip & tricks
+   - make sure to do the cherry-picks on the [upstream stable kernel](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git), instead of the vendor kernel, as the vendor kernel might have some changes not been upstreamed yet
    - how to send the patches in one thread
    - how to send the patches as reply to one existing thread?
+     
