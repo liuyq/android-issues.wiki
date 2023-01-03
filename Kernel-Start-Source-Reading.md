@@ -2,6 +2,7 @@ References:
 1. https://en.wikipedia.org/wiki/Initial_ramdisk
 2. https://www.cnblogs.com/arnoldlu/p/10986583.html
 3. https://www.kernel.org/doc/Documentation/filesystems/ramfs-rootfs-initramfs.txt
+4. https://docs.kernel.org/admin-guide/initrd.html
 
 
 # init/main.c start_kernel
