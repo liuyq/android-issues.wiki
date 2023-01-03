@@ -1,4 +1,11 @@
+References:
+1. https://en.wikipedia.org/wiki/Initial_ramdisk
+2. https://www.cnblogs.com/arnoldlu/p/10986583.html
+3. https://www.kernel.org/doc/Documentation/filesystems/ramfs-rootfs-initramfs.txt
+
+
 # init/main.c start_kernel
+start_kernel->arch_call_rest_init->rest_init->kernel_init
 ```
 asmlinkage __visible void __init __no_sanitize_address start_kernel(void)
 {
