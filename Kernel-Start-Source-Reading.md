@@ -5,7 +5,13 @@ References:
 
 
 # init/main.c start_kernel
-start_kernel->arch_call_rest_init->rest_init->kernel_init->run_init_process
+start_kernel->arch_call_rest_init->rest_init->kernel_init->kernel_init_freeable/run_init_process
+
+kernel_init_freeable->do_basic_setup/console_on_rootfs/init_eaccess/prepare_namespace
+
+do_basic_setup->do_initcalls->do_initcall_level->do_one_initcall-?>rootfs_initcall(populate_rootfs);
+
+
 ```
 asmlinkage __visible void __init __no_sanitize_address start_kernel(void)
 {
