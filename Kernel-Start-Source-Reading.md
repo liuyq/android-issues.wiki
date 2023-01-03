@@ -5,7 +5,7 @@ References:
 
 
 # init/main.c start_kernel
-start_kernel->arch_call_rest_init->rest_init->kernel_init
+start_kernel->arch_call_rest_init->rest_init->kernel_init->run_init_process
 ```
 asmlinkage __visible void __init __no_sanitize_address start_kernel(void)
 {
