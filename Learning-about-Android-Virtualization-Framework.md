@@ -1,0 +1,37 @@
+1. Crosvm KvmKernelIrqChip source
+
+   https://cs.android.com/android/platform/superproject/+/master:external/crosvm/devices/src/irqchip/kvm/aarch64.rs;l=62;bpv=1;bpt=0
+
+2. how the command line for crosvm is generated:
+
+   [packages/modules/Virtualization/virtualizationservice/src/crosvm.rs](https://cs.android.com/android/platform/superproject/+/master:packages/modules/Virtualization/virtualizationservice/src/crosvm.rs;l=721?q=crashkernel%3D17M&ss=android%2Fplatform%2Fsuperproject:packages%2Fmodules%2FVirtualization%2F), help understand the meaning of the options, like the --no-balloon options and the serials.
+   ```
+   ["--extended-status", 
+        "--log-level", "info,disk=off", 
+        "run", 
+        "--disable-sandbox", 
+        "--cid", "2051", 
+        "--no-balloon", 
+        "--cpus", "1",
+        # /dev/ttyS0 uart device: used as the output device by bootloaders and as early console by linux 
+        "--serial=type=file,path=/proc/self/fd/17 (/data/local/tmp/qemu/console.log),hardware=serial,num=1",
+        # /dev/ttyS1 uart device: used to report the reason for the VM failing.
+        "--serial=type=file,path=/proc/self/fd/8,hardware=serial,num=2",
+        # /dev/hvc0 virtio-console device: used as the console device where kmsg is redirected to
+        "--serial=type=file,path=/proc/self/fd/17 (/data/local/tmp/qemu/console.log),hardware=virtio-console,num=1",
+        # /dev/hvc1 virtio-console device: used as the ramdump output
+        "--serial=type=file,path=/proc/self/fd/21 (/data/misc/virtualizationservice/2051/ramdump),hardware=virtio-console,num=2",
+        # /dev/hvc2 virtio-console device: used as the logcat output
+        "--serial=type=file,path=/proc/self/fd/18 (/data/local/tmp/qemu/vm.log),hardware=virtio-console,num=3",
+        "--initrd", "/proc/self/fd/23 (/data/local/tmp/qemu/rootfs.ext4)", 
+        "--params", "root=/dev/vda", 
+        "/proc/self/fd/22 (/data/local/tmp/qemu/Image)", 
+        "--socket", 
+        "/proc/self/fd/9", 
+        "--params", 
+        "crashkernel=17M"]
+   ```
+
+3. how the composite image will be created by AVF:
+
+   [packages/modules/Virtualization/virtualizationservice/src/aidl.rs](https://cs.android.com/android/platform/superproject/+/master:packages/modules/Virtualization/virtualizationservice/src/aidl.rs;l=860?q=%22composite%22&ss=android%2Fplatform%2Fsuperproject:packages%2Fmodules%2FVirtualization%2F), when different partitions are specified with different image files. 
