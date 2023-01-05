@@ -1,6 +1,11 @@
 1. Crosvm KvmKernelIrqChip source
 
-   https://cs.android.com/android/platform/superproject/+/master:external/crosvm/devices/src/irqchip/kvm/aarch64.rs;l=62;bpv=1;bpt=0
+   [external/crosvm/devices/src/irqchip/kvm/aarch64.rs](https://cs.android.com/android/platform/superproject/+/master:external/crosvm/devices/src/irqchip/kvm/aarch64.rs;l=62;bpv=1;bpt=0) if you want to understand the KvmKernelIrqChip related problems
+   ```
+   # drop kvm-arm.mode=protected would help for this problem
+   E crosvm  : exiting with error 1: failed to create IRQ chip
+   E kvm [1] : GICv2 not supported in protected mode
+   ```
 
 2. how the command line for crosvm is generated:
 
