@@ -40,3 +40,7 @@
 3. how the composite image will be created by AVF:
 
    [packages/modules/Virtualization/virtualizationservice/src/aidl.rs](https://cs.android.com/android/platform/superproject/+/master:packages/modules/Virtualization/virtualizationservice/src/aidl.rs;l=860?q=%22composite%22&ss=android%2Fplatform%2Fsuperproject:packages%2Fmodules%2FVirtualization%2F), when different partitions are specified with different image files. 
+
+4. [help output of the crosvm command](https://pastebin.linaro.org/view/raw/1ed5f798)
+
+   [external/crosvm/src/crosvm/cmdline.rs](https://cs.android.com/android/platform/superproject/+/master:external/crosvm/src/crosvm/cmdline.rs;l=1714), like descriptions for for the SerialParameters 
