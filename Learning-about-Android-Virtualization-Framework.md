@@ -44,3 +44,9 @@
 4. [help output of the crosvm command](https://pastebin.linaro.org/view/raw/1ed5f798)
 
    [external/crosvm/src/crosvm/cmdline.rs](https://cs.android.com/android/platform/superproject/+/master:external/crosvm/src/crosvm/cmdline.rs;l=1714), like descriptions for for the SerialParameters 
+
+5. some other links:
+   
+   [crosVM分析](https://www.i4k.xyz/article/stray2b/124314261), [crosVM分析 Link CSDN](https://blog.csdn.net/stray2b/article/details/124314261)
+   
+   [virtio iommu](https://www.i4k.xyz/article/flyaaa123/125187370), [virtio iommu CSDN](https://blog.csdn.net/flyaaa123/article/details/125187370) 
