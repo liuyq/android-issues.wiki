@@ -45,7 +45,11 @@
 
    [external/crosvm/src/crosvm/cmdline.rs](https://cs.android.com/android/platform/superproject/+/master:external/crosvm/src/crosvm/cmdline.rs;l=1714), like descriptions for for the SerialParameters 
 
-5. some other links:
+5. [VmConfig](https://cs.android.com/android/platform/superproject/+/master:packages/modules/Virtualization/libs/vmconfig/src/lib.rs;drc=79783873d85a62c8193ccc1c5ec0fc18221c751c;l=35) defined in packages/modules/Virtualization/libs/vmconfig/src/lib.rs
+
+   where you could check all the possible configurations and the configs validation
+
+6. some other links:
    
    [crosVM分析](https://www.i4k.xyz/article/stray2b/124314261), [crosVM分析 Link CSDN](https://blog.csdn.net/stray2b/article/details/124314261)
    
