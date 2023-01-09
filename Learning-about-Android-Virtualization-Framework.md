@@ -50,3 +50,6 @@
    [crosVM分析](https://www.i4k.xyz/article/stray2b/124314261), [crosVM分析 Link CSDN](https://blog.csdn.net/stray2b/article/details/124314261)
    
    [virtio iommu](https://www.i4k.xyz/article/flyaaa123/125187370), [virtio iommu CSDN](https://blog.csdn.net/flyaaa123/article/details/125187370) 
+
+   [KVM(Kernel-based Virtual Machine)源码分析](https://www.owalle.com/2019/02/20/kvm-src-analysis/)
+   [KVM 虚拟化原理2— QEMU启动过程](https://www.owalle.com/2018/12/10/kvm-boot/)
