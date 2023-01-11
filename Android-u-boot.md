@@ -5,6 +5,9 @@ https://ci.android.com/builds/submitted/9478496/u-boot_crosvm_aarch64/latest/log
 https://ci.android.com/builds/submitted/9478496/u-boot_pvmfw/latest/logs/build.log
 
 https://ci.android.com/builds/submitted/9478496/u-boot_qemu_aarch64/latest/logs/build.log
+
+https://android.googlesource.com/kernel/manifest/+/refs/heads/u-boot-mainline/default.xml
+
 ```bash
 eval KCONFIG_CONFIG=/buildbot/src/android/u-boot-mainline/u-boot/configs/cf-arm64_defconfig 
 /buildbot/src/android/u-boot-mainline/u-boot/scripts/kconfig/merge_config.sh -m -r \
