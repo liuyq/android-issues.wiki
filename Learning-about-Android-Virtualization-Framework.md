@@ -1,3 +1,41 @@
+1. Enabling KVM kernel configs
+    ```
+    CONFIG_HAVE_KVM=y
+    CONFIG_HAVE_KVM_IRQCHIP=y
+    CONFIG_HAVE_KVM_IRQFD=y
+    CONFIG_HAVE_KVM_IRQ_ROUTING=y
+    CONFIG_HAVE_KVM_EVENTFD=y
+    CONFIG_KVM_MMIO=y
+    CONFIG_HAVE_KVM_MSI=y
+    CONFIG_HAVE_KVM_CPU_RELAX_INTERCEPT=y
+    CONFIG_KVM_VFIO=y
+    CONFIG_HAVE_KVM_ARCH_TLB_FLUSH_ALL=y
+    CONFIG_KVM_GENERIC_DIRTYLOG_READ_PROTECT=y
+    CONFIG_HAVE_KVM_IRQ_BYPASS=y
+    CONFIG_HAVE_KVM_VCPU_RUN_PID_CHANGE=y
+    CONFIG_KVM_XFER_TO_GUEST_WORK=y
+    CONFIG_KVM=y
+    CONFIG_PTP_1588_CLOCK_KVM=y
+    ```
+    but only these configs enabled do not mean that the kvm mode is available when the board booted up.
+    hardware features and bootloader should support it as well
+    ```
+    I kvm [1] : HYP mode not available
+    ``` 
+    which is checked in arch/arm64/kvm/arm.c kvm_arch_init
+    ```
+    if (!is_hyp_mode_available()) {
+        kvm_info("HYP mode not available\n");
+        return -ENODEV;
+    }
+    ```
+    while booted up successfully device with the /dev/kvm 
+    ```
+    I kvm [1] : IPA Size Limit: 40 bits
+    I kvm [1] : vgic interrupt IRQ9
+    I kvm [1] : Hyp mode initialized successfully
+    ```
+
 1. Crosvm KvmKernelIrqChip source
 
    [external/crosvm/devices/src/irqchip/kvm/aarch64.rs](https://cs.android.com/android/platform/superproject/+/master:external/crosvm/devices/src/irqchip/kvm/aarch64.rs;l=62;bpv=1;bpt=0) if you want to understand the KvmKernelIrqChip related problems
