@@ -45,6 +45,82 @@
    E kvm [1] : GICv2 not supported in protected mode
    ```
 
+1. Data abort outside memslots with no valid syndrome info
+
+   when run crosvm with the u-boot bootloader
+   ```
+   $ adb shell //data/local/tmp/trs/android-crosvm.sh
+   + d_vm=trs 
+   + /apex/com.android.virt/bin/crosvm --extended-status --log-level 'debug,disk=off' run --disable-sandbox --no-balloon --cpus 1 '--serial=type=stdout,hardware=serial,num=1,stdin,console' '--serial=type=stdout,hardware=serial,num=2' '--serial=type=stdout,hardware=virtio-console,num=1' '--serial=type=stdout,hardware=virtio-console,num=2' '--serial=type=stdout,hardware=virtio-console,num=3' --disk /data/local/tmp/trs/trs-image-trs-qemuarm64.wic --bios /data/local/tmp/trs/u-boot.bin
+   [2023-01-20T12:46:35.442404950+00:00 INFO  crosvm] crosvm started.
+   [2023-01-20T12:46:35.445452345+00:00 INFO  crosvm] CLI arguments parsed.
+   [2023-01-20T12:46:35.446109637+00:00 DEBUG crosvm::crosvm::sys::unix] creating Kvm hypervisor
+   [2023-01-20T12:46:35.456742450+00:00 INFO  crosvm::crosvm::sys::unix::device_helpers] Trying to attach block device: /data/local/tmp/trs/trs-image-trs-qemuarm64.wic
+   [2023-01-20T12:46:35.643517970+00:00 ERROR crosvm::crosvm::sys::unix::vcpu] vcpu hit unknown error: Function not implemented (os error 38)
+   [2023-01-20T12:46:35.644364325+00:00 INFO  crosvm::crosvm::sys::unix] vcpu crashed
+   [2023-01-20T12:46:35.644518491+00:00 ERROR crosvm::crosvm::sys::unix::vcpu] failed to send VcpuControl: sending on a closed channel
+   [2023-01-20T12:46:35.645625262+00:00 ERROR devices::utils::event_loop] removing event handler due to error: host backend device provider failed: failed to read control tube: tube was disconnected
+   [2023-01-20T12:46:35.688130991+00:00 INFO  crosvm] exiting with crash
+   $
+   ```
+   The following error will be reported on the serial console side:
+   ```
+   # from arch/arm64/kvm/mmio.c io_mem_abort
+   # [ 1731.013283][ T2460] kvm [2457]: Data abort outside memslots with no valid syndrome info
+
+   # source code
+   int io_mem_abort(struct kvm_vcpu *vcpu, phys_addr_t fault_ipa)
+   {
+        ...
+        /*
+         * No valid syndrome? Ask userspace for help if it has
+         * volunteered to do so, and bail out otherwise.
+         *
+         * In the protected VM case, there isn't much userspace can do
+         * though, so directly deliver an exception to the guest.
+         */
+        if (!kvm_vcpu_dabt_isvalid(vcpu)) {
+            if (is_protected_kvm_enabled() &&
+                kvm_vm_is_protected(vcpu->kvm)) {
+                kvm_inject_dabt(vcpu, kvm_vcpu_get_hfar(vcpu));
+                return 1;
+            }
+
+            if (test_bit(KVM_ARCH_FLAG_RETURN_NISV_IO_ABORT_TO_USER,
+                     &vcpu->kvm->arch.flags)) {
+                run->exit_reason = KVM_EXIT_ARM_NISV;
+                run->arm_nisv.esr_iss = kvm_vcpu_dabt_iss_nisv_sanitized(vcpu);
+                run->arm_nisv.fault_ipa = fault_ipa;
+                return 0;
+            }
+
+            kvm_pr_unimpl("Data abort outside memslots with no valid syndrome info\n");
+            return -ENOSYS;
+        }
+        ...
+   }
+   ```
+   here are some u-boot files might be related:
+   ```
+   board/emulation/common/Kconfig: CROSVM_MEM_MAP <====== especially this one
+   board/emulation/qemu-arm/Kconfig: SYS_EARLY_PCI_INIT
+   board/emulation/qemu-arm/qemu-arm.c
+
+   boot/Kconifg: FORCE_SECURE_BOOT
+   boot/Makefile: CONFIG_ANDROID_BOOTLOADER CONFIG_ANDROID_BOOTLOADER_KEYMINT_CONSOLE
+
+   cmd/Makefile: CONFIG_CMD_BOOT_ANDROID
+
+   common/Kconfig: ANDROID_BOOTLOADER_KEYMINT_CONSOLE/ANDROID_BCC
+   drivers/firmware/Kconfig: KVM_HYP_SERVICES
+   drivers/virtio/Kconfig: VIRTIO_CONSOLE
+
+   include/configs/qemu-arm.h
+   include/linux/arm-smccc.h
+   include/android_image.h
+   ```
+   
+   
 2. how the command line for crosvm is generated:
 
    [packages/modules/Virtualization/virtualizationservice/src/crosvm.rs](https://cs.android.com/android/platform/superproject/+/master:packages/modules/Virtualization/virtualizationservice/src/crosvm.rs;l=721?q=crashkernel%3D17M&ss=android%2Fplatform%2Fsuperproject:packages%2Fmodules%2FVirtualization%2F), help understand the meaning of the options, like the --no-balloon options and the serials.
