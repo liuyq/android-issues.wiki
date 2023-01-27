@@ -637,3 +637,13 @@ EFI stub: Exiting boot services...
 [2023-01-20T12:23:53.089046303+00:00 INFO  crosvm] exiting with reset
 10:06:25 P15v:aosp-uboot$
 ```
+# u-boot default environment variables with CONFIG_DEFAULT_ENV_FILE
+when CONFIG_DEFAULT_ENV_FILE speicifed, the variables defined in CONFIG_DEFAULT_ENV_FILE will be used, if the default variables like bootcmd_virtio0 is to be used, then the folloing two configs should not be enabled. 
+```
+CONFIG_USE_DEFAULT_ENV_FILE=y
+CONFIG_DEFAULT_ENV_FILE="trs_env.txt"
+```
+trs_env.txt example
+```
+bootcmd=virtio scan && if part number virtio 0 bootfs bootfs_part; then if env verified_import virtio 1#uboot_env; then echo "Imported supplementary environment"; else reset; fi; else echo "No supplementary environment"; fi && run uenvcmd || reset
+```
