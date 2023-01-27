@@ -636,6 +636,18 @@ EFI stub: Exiting boot services...
 [2023-01-20T12:23:53.038884324+00:00 ERROR devices::virtio::block::asynchronous] failed to handle a control request: failed to recieve command message: tube was disconnected
 [2023-01-20T12:23:53.089046303+00:00 INFO  crosvm] exiting with reset
 10:06:25 P15v:aosp-uboot$
+
+# the same as the following two u-boot commands:
+=> load virtio 0:1 0x80200000 efi/boot/bootaa64.efi
+load virtio 0:1 0x80200000 efi/boot/bootaa64.efi
+36562960 bytes read in 31 ms (1.1 GiB/s)
+=> bootefi 0x80200000 8ef491b0
+bootefi 0x80200000 8ef491b0
+Booting /efi\boot\bootaa64.efi
+EFI stub: Booting Linux Kernel...
+EFI stub: Using DTB from configuration table
+EFI stub: Exiting boot services...
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd091]
 ```
 # u-boot default environment variables with CONFIG_DEFAULT_ENV_FILE
 when CONFIG_DEFAULT_ENV_FILE speicifed, the variables defined in CONFIG_DEFAULT_ENV_FILE will be used, if the default variables like bootcmd_virtio0 is to be used, then the folloing two configs should not be enabled. 
