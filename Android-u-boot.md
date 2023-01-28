@@ -32,6 +32,12 @@ eval KCONFIG_CONFIG=/buildbot/src/android/u-boot-mainline/u-boot/configs/cf-arm6
     /buildbot/src/android/u-boot-mainline/u-boot/avb_unlocked.fragment
 ```
 
+```
+load virtio 0:1 0x80200000 Image
+load virtio 0:1 0x80000000 /qemu.dtb
+booti 0x80200000 - 0x80000000
+```
+
 # trs.fragment
 ```
 # Enable Trs-specific features and commands needed to boot
