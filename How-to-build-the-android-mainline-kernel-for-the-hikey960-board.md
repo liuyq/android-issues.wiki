@@ -1,0 +1,19 @@
+# repo sync the android-mainline source
+based on [the Android Building Kernels instructions](https://source.android.com/docs/setup/build/building-kernels)
+```
+$ mkdir android-kernel && cd android-kernel
+$ repo init -u https://android.googlesource.com/kernel/manifest -b  common-android-mainline
+$ repo sync ${nproc}
+```
+# git clone the hikey960 external modules repository
+```
+$ git clone -b android-mainline-linaro https://android-git.linaro.org/git/kernel/hikey-modules hikey-modules-linaro/hikey960/android-mainline
+```
+# Building the kernel
+```
+$ BUILD_CONFIG=hikey-modules-linaro/hikey960/android-mainline/build.config.hikey960 build/build.sh
+```
+# artifacts path
+you could find the kernel/dtb/ko files under the following directory
+```
+```
