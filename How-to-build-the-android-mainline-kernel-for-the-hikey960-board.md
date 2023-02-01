@@ -2,7 +2,9 @@
 based on [the Android Building Kernels instructions](https://source.android.com/docs/setup/build/building-kernels)
 ```
 $ mkdir android-kernel && cd android-kernel
-$ repo init -u https://android.googlesource.com/kernel/manifest -b  common-android-mainline
+# Mirror could be used, like
+# repo init -u https://mirrors.tuna.tsinghua.edu.cn/git/AOSP/kernel/manifest -b common-android-mainline
+$ repo init -u https://android.googlesource.com/kernel/manifest -b common-android-mainline
 $ repo sync ${nproc}
 ```
 # git clone the hikey960 external modules repository
