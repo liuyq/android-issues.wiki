@@ -18,4 +18,8 @@ $ BUILD_CONFIG=hikey-modules-linaro/hikey960/android-mainline/build.config.hikey
 # artifacts path
 you could find the kernel/dtb/ko files under the following directory
 ```
+$ ll out/android-mainline/dist/Image.gz out/android-mainline/dist/hi3660-hikey960.dtb 
+-rw-rw-r-- 1 liuyq liuyq 16737946 Feb  1 11:10 out/android-mainline/dist/Image.gz
+-rw-rw-r-- 1 liuyq liuyq    46744 Feb  1 11:07 out/android-mainline/dist/hi3660-hikey960.dtb
+$ 
 ```
