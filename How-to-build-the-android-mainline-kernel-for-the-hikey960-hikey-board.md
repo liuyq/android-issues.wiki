@@ -1,5 +1,5 @@
 # repo sync the android-mainline source
-based on [the Android Building Kernels instructions](https://source.android.com/docs/setup/build/building-kernels)
+based on the [Android Building Kernels ](https://source.android.com/docs/setup/build/building-kernels) instructions
 ```
 $ mkdir android-kernel && cd android-kernel
 # Mirror could be used, like
@@ -9,11 +9,19 @@ $ repo sync ${nproc}
 ```
 # git clone the hikey960 external modules repository
 ```
+## For hikey960
 $ git clone -b android-mainline-linaro https://android-git.linaro.org/git/kernel/hikey-modules hikey-modules-linaro/hikey960/android-mainline
+## For hikey
+$ git clone -b android-mainline-hikey https://android-git.linaro.org/git/kernel/hikey-modules hikey-modules-linaro/hikey/android-mainline
+
 ```
 # building the kernel
 ```
+## For hikey960
 $ BUILD_CONFIG=hikey-modules-linaro/hikey960/android-mainline/build.config.hikey960 build/build.sh
+## For hikey
+$ BUILD_CONFIG=hikey-modules-linaro/hikey/android-mainline/build.config.hikey build/build.sh
+
 # the out directory could be specified via the environment variable of OUT_DIR, like
 # OUT_DIR=out/hikey960-mainline BUILD_CONFIG=hikey-modules-linaro/hikey960/android-mainline/build.config.hikey960 build/build.sh
 ```
