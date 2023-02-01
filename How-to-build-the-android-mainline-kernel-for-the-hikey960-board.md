@@ -11,9 +11,11 @@ $ repo sync ${nproc}
 ```
 $ git clone -b android-mainline-linaro https://android-git.linaro.org/git/kernel/hikey-modules hikey-modules-linaro/hikey960/android-mainline
 ```
-# Building the kernel
+# building the kernel
 ```
 $ BUILD_CONFIG=hikey-modules-linaro/hikey960/android-mainline/build.config.hikey960 build/build.sh
+# the out directory could be specified via the environment variable of OUT_DIR, like
+# OUT_DIR=out/hikey960-mainline BUILD_CONFIG=hikey-modules-linaro/hikey960/android-mainline/build.config.hikey960 build/build.sh
 ```
 # artifacts path
 you could find the kernel/dtb/ko files under the following directory
