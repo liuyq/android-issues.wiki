@@ -6,11 +6,12 @@
    | Board | URL | Hikey  | Hikey960 | Description |
    | ----- | ----- | ----- | ----- | ----- |
    | arm-trusted-firmware | https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git | origin/integration | origin/integration | Description |
-   | uefi-tools | https://git.linaro.org/uefi/uefi-tools.git | master  | master | Description |
+   | edk2 | https://github.com/96boards-hikey/edk2.git | origin/testing/hikey960_v2.5 | origin/testing/hikey960_v2.5 | https://git.linaro.org/uefi/linaro-edk2.git |   
    | l-loader | https://github.com/96boards-hikey/l-loader.git | testing/hikey960_v1.2 | testing/hikey960_v1.2 | Description |
-   | OpenPlatformPkg | https://github.com/96boards-hikey/OpenPlatformPkg.git | testing/hikey960_v1.3.4 | testing/hikey960_v1.3.4 | https://git.linaro.org/uefi/OpenPlatformPkg.git |
    | optee_os | https://github.com/OP-TEE/optee_os.git | 3.0.0 | 3.0.0 | Description |
-   | edk2 | https://github.com/96boards-hikey/edk2.git | origin/testing/hikey960_v2.5 | origin/testing/hikey960_v2.5 | https://git.linaro.org/uefi/linaro-edk2.git |
+   | OpenPlatformPkg | https://github.com/96boards-hikey/OpenPlatformPkg.git | testing/hikey960_v1.3.4 | testing/hikey960_v1.3.4 | https://git.linaro.org/uefi/OpenPlatformPkg.git |
+   | uefi-tools | https://git.linaro.org/uefi/uefi-tools.git | master  | master | Description |
+   
 1. Clone Repositories
    ```
    $ git clone -b master https://git.linaro.org/uefi/uefi-tools.git uefi-tools
