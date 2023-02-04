@@ -1,44 +1,186 @@
-1. Linaro CI Build scripts
-   1. [96boards-reference-uefi-staging.yaml](https://git.linaro.org/ci/job/configs.git/tree/96boards-reference-uefi-staging.yaml)
-   1. [rpb-uefi/staging/builders.sh](https://git.linaro.org/ci/job/configs.git/tree/rpb-uefi/staging/builders.sh)
-   1. 96boards-hikey-uefi-openplatformpkg.yaml
-1. Repositories
-   | Board | URL | Hikey  | Hikey960 | Description |
-   | ----- | ----- | ----- | ----- | ----- |
-   | arm-trusted-firmware | https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git | origin/integration | origin/integration | Description |
-   | edk2 | https://github.com/96boards-hikey/edk2.git | origin/testing/hikey960_v2.5 | origin/testing/hikey960_v2.5 | https://git.linaro.org/uefi/linaro-edk2.git |   
-   | l-loader | https://github.com/96boards-hikey/l-loader.git | testing/hikey960_v1.2 | testing/hikey960_v1.2 | Description |
-   | optee_os | https://github.com/OP-TEE/optee_os.git | 3.0.0 | 3.0.0 | Description |
-   | OpenPlatformPkg | https://github.com/96boards-hikey/OpenPlatformPkg.git | testing/hikey960_v1.3.4 | testing/hikey960_v1.3.4 | https://git.linaro.org/uefi/OpenPlatformPkg.git |
-   | uefi-tools | https://git.linaro.org/uefi/uefi-tools.git | master  | master | Description |
+1. There 3 build methods
+   1. Linaro CI Build scripts
+      1. [96boards-reference-uefi-staging.yaml](https://git.linaro.org/ci/job/configs.git/tree/96boards-reference-uefi-staging.yaml)
+      1. [rpb-uefi/staging/builders.sh](https://git.linaro.org/ci/job/configs.git/tree/rpb-uefi/staging/builders.sh)
+      1. 96boards-hikey-uefi-openplatformpkg.yaml
+   1. John Stultz docker method
+      1. https://github.com/johnstultz-work/dockerstuff/blob/master/Dockerfile.uefi about outdated, needs a trivial update
+      1. https://github.com/johnstultz-work/dockerstuff/blob/master/Dockerfile.uefi960
+   1. hikey960-firmware manifest
+      1. https://github.com/liuyq/manifest/blob/hikey960-firmware/default.xml
+1. build with linaro ci method
+   1. Repositories
+      | Board | URL | Hikey  | Hikey960 | Description |
+      | ----- | ----- | ----- | ----- | ----- |
+      | arm-trusted-firmware | https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git | origin/integration | origin/integration | Description |
+      | edk2 | https://github.com/96boards-hikey/edk2.git | origin/testing/hikey960_v2.5 | origin/testing/hikey960_v2.5 | https://git.linaro.org/uefi/linaro-edk2.git |   
+      | l-loader | https://github.com/96boards-hikey/l-loader.git | testing/hikey960_v1.2 | testing/hikey960_v1.2 | Description |
+      | optee_os | https://github.com/OP-TEE/optee_os.git | 3.0.0 | 3.0.0 | Description |
+      | OpenPlatformPkg | https://github.com/96boards-hikey/OpenPlatformPkg.git | testing/hikey960_v1.3.4 | testing/hikey960_v1.3.4 | https://git.linaro.org/uefi/OpenPlatformPkg.git |
+      | uefi-tools | https://git.linaro.org/uefi/uefi-tools.git | master  | master | Description |
    
-1. Clone Repositories
-   ```
-   $ git clone --depth 1 https://github.com/96boards-hikey/atf-fastboot.git
-   $ git clone https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git arm-trusted-firmware && \
+   1. Clone Repositories
+      ```
+      $ git clone --depth 1 https://github.com/96boards-hikey/atf-fastboot.git
+      $ git clone https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git arm-trusted-firmware && \
              cd arm-trusted-firmware && git checkout -b stable-baseline origin/integration && cd -
-   $ git clone https://github.com/96boards-hikey/edk2.git edk2 && \
+      $ git clone https://github.com/96boards-hikey/edk2.git edk2 && \
              cd edk2 && git checkout -b stable-baseline origin/testing/hikey960_v2.5 && git submodule update --init --recursive && cd -
-   $ git clone --depth 1 -b testing/hikey960_v1.2 https://github.com/96boards-hikey/l-loader.git l-loader
-   $ git clone https://github.com/OP-TEE/optee_os.git optee_os && \
+      $ git clone --depth 1 -b testing/hikey960_v1.2 https://github.com/96boards-hikey/l-loader.git l-loader
+      $ git clone https://github.com/OP-TEE/optee_os.git optee_os && \
              cd optee_os && git checkout -b stable-baseline 3.0.0 && cd -
-   $ git clone -b testing/hikey960_v1.3.4 https://github.com/96boards-hikey/OpenPlatformPkg.git OpenPlatformPkg && \
+      $ git clone -b testing/hikey960_v1.3.4 https://github.com/96boards-hikey/OpenPlatformPkg.git OpenPlatformPkg && \
              cd edk2 && rm -rf OpenPlatformPkg && ln -s ../OpenPlatformPkg && cd -
-   $ git clone -b master https://git.linaro.org/uefi/uefi-tools.git uefi-tools
-   ```
-1. Build
-   ```
-    $ export BUILD_PATH=${PWD}/
-    $ export EDK2_DIR=${BUILD_PATH}/edk2
-    $ export OPP_DIR=${BUILD_PATH}/OpenPlatformPkg
-    $ export ATF_DIR=${BUILD_PATH}/arm-trusted-firmware
-    $ export OPTEE_OS_DIR=${BUILD_PATH}/optee_os
-    $ export UEFI_TOOLS_DIR=${BUILD_PATH}/uefi-tools
-    $ export LOADER_DIR=${BUILD_PATH}/l-loader
+      $ git clone -b master https://git.linaro.org/uefi/uefi-tools.git uefi-tools
+      ```
+   1. Build with linaro-ci method
+      ```
+       $ export BUILD_PATH=${PWD}/
+       $ export EDK2_DIR=${BUILD_PATH}/edk2
+       $ export OPP_DIR=${BUILD_PATH}/OpenPlatformPkg
+       $ export ATF_DIR=${BUILD_PATH}/arm-trusted-firmware
+       $ export OPTEE_OS_DIR=${BUILD_PATH}/optee_os
+       $ export UEFI_TOOLS_DIR=${BUILD_PATH}/uefi-tools
+       $ export LOADER_DIR=${BUILD_PATH}/l-loader
 
-    $ cd ${BUILD_PATH}//edk2 && ln -sf ../OpenPlatformPkg && cd -
-    $ cd ${BUILD_PATH}/l-loader
-    $ sed -i s/#GENERATE_PTABLE=1/GENERATE_PTABLE=1/g build_uefi.sh
-    $ sed -i s/BUILD_OPTION=DEBUG/BUILD_OPTION=RELEASE/g build_uefi.sh
-    $ ./build_uefi.sh hikey
+       $ cd ${BUILD_PATH}//edk2 && ln -sf ../OpenPlatformPkg && cd -
+       $ cd ${BUILD_PATH}/l-loader
+       $ sed -i s/#GENERATE_PTABLE=1/GENERATE_PTABLE=1/g build_uefi.sh
+       $ sed -i s/BUILD_OPTION=DEBUG/BUILD_OPTION=RELEASE/g build_uefi.sh
+       $ ./build_uefi.sh hikey
+      ```
+1. Build with hikey960-firmware manifest
    ```
+   # Need to install the toolchains first
+   $ mkdir -p /opt/toolchain/ && cd /opt/toolchain/
+   $ wget http://releases.linaro.org/components/toolchain/binaries/7.2-2017.11/aarch64-linux-gnu/gcc-linaro-7.2.1-2017.11-x86_64_aarch64-linux-gnu.tar.xz
+   $ tar -xf gcc-linaro-7.2.1-2017.11-x86_64_aarch64-linux-gnu.tar.xz
+   $ wget http://releases.linaro.org/components/toolchain/binaries/4.9-2017.01/arm-linux-gnueabihf/gcc-linaro-4.9.4-2017.01-x86_64_arm-linux-gnueabihf.tar.xz 
+   $ tar -xf gcc-linaro-4.9.4-2017.01-x86_64_arm-linux-gnueabihf.tar.xz
+   $ cd -
+
+   # repo sync repositories
+   $ mkdir hikey-uefi && cd hikey-uefi
+   # To work around using the default repo from google
+   # export REPO_URL='https://mirrors.tuna.tsinghua.edu.cn/git/git-repo'
+   $ repo init -b hikey960-firmware https://github.com/liuyq/manifest.git
+   $ repo sync $(nproc)
+   
+   # update l-loader/build_uefi.sh to generate the ptable file
+   $ sed -i s/#GENERATE_PTABLE=1/GENERATE_PTABLE=1/g l-loader/build_uefi.sh
+   # update l-loader/build_uefi.sh to generate the release version firmware
+   $ sed -i s/BUILD_OPTION=DEBUG/BUILD_OPTION=RELEASE/g l-loader/build_uefi.sh
+
+   # build firmwares for hikey or hikey960
+   $ ./build_uefi.sh hikey960
+   $ ./build_uefi.sh hikey
+   ```
+
+1. issues with Ubuntu 22.04
+   1. build error reported on __builtin_strncpy
+      ```
+      In file included from /usr/include/string.h:495,
+                       from ../Common/FvLib.h:21,
+                       from GenVtf.c:19:
+      In function ‘strncpy’,
+          inlined from ‘ConvertVersionInfo’ at GenVtf.c:132:7:
+      /usr/include/x86_64-linux-gnu/bits/string_fortified.h:106:10: error: ‘__builtin_strncpy’ output truncated before terminating nul copying as many bytes from a string as its length [-Werror=stringop-truncation]
+        106 |   return __builtin___strncpy_chk (__dest, __src, __len, __bos (__dest));
+            |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      GenVtf.c: In function ‘ConvertVersionInfo’:
+      GenVtf.c:130:14: note: length computed here
+        130 |     Length = strlen(Str);
+            |              ^~~~~~~~~~~
+      In file included from /usr/include/string.h:495,
+                       from ../Common/FvLib.h:21,
+                       from GenVtf.c:19:
+      In function ‘strncpy’,
+          inlined from ‘CreateFitTableAndInitialize’ at GenVtf.c:1532:3:
+      /usr/include/x86_64-linux-gnu/bits/string_fortified.h:106:10: error: ‘__builtin_strncpy’ output truncated before terminating nul copying 8 bytes from a string of the same length [-Werror=stringop-truncation]
+        106 |   return __builtin___strncpy_chk (__dest, __src, __len, __bos (__dest));
+            |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      cc1: all warnings being treated as errors
+      make[2]: *** [../Makefiles/footer.makefile:27: GenVtf.o] Err
+      ```
+      could be worked around with the following patch on l-loader/build-uefi.sh
+      ```
+      $ git diff
+      diff --git a/build_uefi.sh b/build_uefi.sh
+      index 15db58b9ff7c..05123fbe7257 100755
+      --- a/build_uefi.sh
+      +++ b/build_uefi.sh
+      @@ -137,7 +137,7 @@ cd ${EDK2_DIR}/BaseTools
+       make clean
+       rm -fr ${BUILD_PATH}/Build/
+       rm -fr ${EDK2_DIR}/Build/
+      -rm -f ${EDK2_DIR}/Conf/.cache
+      +rm -fr ${EDK2_DIR}/Conf/.cache # is a directory now
+       rm -f ${EDK2_DIR}/Conf/build_rule.txt
+       rm -f ${EDK2_DIR}/Conf/target.txt
+       rm -f ${EDK2_DIR}/Conf/tools_def.txt
+      @@ -232,7 +232,8 @@ function do_build()
+                      esac
+              fi
+              source edk2/edksetup.sh
+      -       make -C edk2/BaseTools
+      +       # https://review.trustedfirmware.org/plugins/gitiles/OP-TEE/build/+/f342db9fdc99a36252f4fda9ffbd949c84624ab2%5E%21/#F0
+      +       make -C edk2/BaseTools BUILD_CC="gcc -Wno-error=stringop-truncation"
+              if [ $? != 0 ]; then
+                      echo "Fail to build EDKII BaseTools ($?)"
+                      exit
+      $
+      ```
+    1. ModuleNotFoundError: No module named 'Crypto'
+       ```
+       + make PLATFORM=hikey-hikey960 CFG_ARM64_core=y DEBUG=0
+         GEN     out/arm-plat-hikey/core/ta_pub_key.c
+       Traceback (most recent call last):
+         File "scripts/pem_to_pub_c.py", line 57, in <module>
+           main()
+         File "scripts/pem_to_pub_c.py", line 23, in main
+           from Crypto.PublicKey import RSA
+       ModuleNotFoundError: No module named 'Crypto'
+       make: *** [mk/subdir.mk:153: out/arm-plat-hikey/core/ta_pub_key.c] Error 1
+       ```
+       could be resolved with the following methods
+       ```
+       $ sudo pip install pycryptodome
+       $ sudo apt -y install python3-pycryptodome # For Ubuntu 22.04
+       ```
+    1. optee_os scripts/gen_hashed_bin.py reports "struct.error: required argument is not an integer"
+       ```
+       Traceback (most recent call last):
+         File "./scripts/gen_hashed_bin.py", line 176, in <module>
+           main()
+         File "./scripts/gen_hashed_bin.py", line 151, in main
+           write_header_v1(outf, init_size, args, paged_size)
+         File "./scripts/gen_hashed_bin.py", line 20, in write_header_v1
+           outf.write(struct.pack('<IBBHIIIII', \
+       struct.error: required argument is not an integer
+       make: *** [core/arch/arm/kernel/link.mk:227: out/arm-plat-hikey/core/tee.bin] Error 1
+       ```
+       could be worked around with use python2 for the scripts:
+       ```
+       $ git diff
+       diff --git a/scripts/gen_hashed_bin.py b/scripts/gen_hashed_bin.py
+       index 32350a47efb8..ab12c0dac3f0 100755
+       --- a/scripts/gen_hashed_bin.py
+       +++ b/scripts/gen_hashed_bin.py
+       @@ -1,4 +1,4 @@
+       -#!/usr/bin/env python
+       +#!/usr/bin/env python2
+        # SPDX-License-Identifier: BSD-2-Clause
+        #
+        # Copyright (c) 2014-2017, Linaro Limited
+       diff --git a/scripts/gen_ld_sects.py b/scripts/gen_ld_sects.py
+       index c5dc3a7b6c1a..f14db9ec5d9c 100755
+       --- a/scripts/gen_ld_sects.py
+       +++ b/scripts/gen_ld_sects.py
+       @@ -1,4 +1,4 @@
+       -#!/usr/bin/env python
+       +#!/usr/bin/env python2
+        # SPDX-License-Identifier: BSD-2-Clause
+        #
+        # Copyright (c) 2017, Linaro Limited
+       $
+       ```
