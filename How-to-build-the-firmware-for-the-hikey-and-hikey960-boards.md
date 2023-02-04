@@ -14,13 +14,17 @@
    
 1. Clone Repositories
    ```
-   $ git clone -b master https://git.linaro.org/uefi/uefi-tools.git uefi-tools
-   $ git clone https://github.com/96boards-hikey/edk2.git edk2 && cd edk2 && git checkout -b stable-baseline origin/testing/hikey960_v2.5 && git submodule update --init --recursive && cd -
-   $ git clone -b testing/hikey960_v1.3.4 https://github.com/96boards-hikey/OpenPlatformPkg.git OpenPlatformPkg && cd edk2 && rm -rf OpenPlatformPkg && ln -s ../OpenPlatformPkg && cd -
-   $ git clone https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git arm-trusted-firmware && cd arm-trusted-firmware && git checkout -b stable-baseline origin/integration && cd -
-   $ git clone https://github.com/OP-TEE/optee_os.git optee_os && cd optee_os && git checkout -b stable-baseline 3.0.0 && cd -
    $ git clone --depth 1 https://github.com/96boards-hikey/atf-fastboot.git
+   $ git clone https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git arm-trusted-firmware && \
+             cd arm-trusted-firmware && git checkout -b stable-baseline origin/integration && cd -
+   $ git clone https://github.com/96boards-hikey/edk2.git edk2 && \
+             cd edk2 && git checkout -b stable-baseline origin/testing/hikey960_v2.5 && git submodule update --init --recursive && cd -
    $ git clone --depth 1 -b testing/hikey960_v1.2 https://github.com/96boards-hikey/l-loader.git l-loader
+   $ git clone https://github.com/OP-TEE/optee_os.git optee_os && \
+             cd optee_os && git checkout -b stable-baseline 3.0.0 && cd -
+   $ git clone -b testing/hikey960_v1.3.4 https://github.com/96boards-hikey/OpenPlatformPkg.git OpenPlatformPkg && \
+             cd edk2 && rm -rf OpenPlatformPkg && ln -s ../OpenPlatformPkg && cd -
+   $ git clone -b master https://git.linaro.org/uefi/uefi-tools.git uefi-tools
    ```
 1. Build
    ```
