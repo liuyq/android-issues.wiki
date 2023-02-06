@@ -113,6 +113,7 @@
     pip install pyserial
     sudo ${dir_virenv}/bin/python2 ${firmware_dir}/hisi-idt.py -d ${serial_dev} --img1 ${firmware_dir}/recovery.bin
     #python2 ${firmware_dir}/hisi-idt.py -d ${serial_dev} --img1 ${firmware_dir}/recovery.bin
+    fastboot getvar partition-size:ptable
     fastboot flash ptable ${firmware_dir}/${ptable_name}
     fastboot flash loader ${firmware_dir}/l-loader.bin
     fastboot flash fastboot ${firmware_dir}/fip.bin
@@ -274,4 +275,16 @@
        This could be resolved with pyserial module
        ```
        $ pip install pyserial
+       ```
+    1. fastboot flash ptable invalid partition
+       ```
+       + fastboot flash ptable /data/android13/prebuilts/hikey-uefi/82-lab/ptable-aosp-8g.img
+       < waiting for any device >
+       Sending 'ptable' (17 KB)                           FAILED (remote: 'invalid partition')
+       fastboot: error: Command failed
+       $
+       ```
+       This will be resolved with the fastboot getvar partition-size:ptable command:
+       ```
+       $ fastboot getvar partition-size:ptable
        ```
