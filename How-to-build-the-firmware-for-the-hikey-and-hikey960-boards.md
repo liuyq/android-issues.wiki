@@ -74,6 +74,15 @@
    # build firmwares for hikey or hikey960
    $ ./build_uefi.sh hikey960
    $ ./build_uefi.sh hikey
+   $ ll ./l-loader/fip.bin
+   ```
+1. deployments/update on firmware
+
+   The last commit that has the installer/hikey files is [f505336c6f1c47788d3beb9a0ed4de7aac049233](https://android.googlesource.com/device/linaro/hikey/+/f505336c6f1c47788d3beb9a0ed4de7aac049233/installer/hikey/)
+   as the next commit [da0c896d94d54e9267e18dd3201a2d98126a282f](https://android.googlesource.com/device/linaro/hikey/+/da0c896d94d54e9267e18dd3201a2d98126a282f) which is after it, the files were removed.
+   [installer/hikey/README](https://android.googlesource.com/device/linaro/hikey/+/f505336c6f1c47788d3beb9a0ed4de7aac049233/installer/hikey/README) and [installer/hikey/flash-all.sh](https://android.googlesource.com/device/linaro/hikey/+/f505336c6f1c47788d3beb9a0ed4de7aac049233/installer/hikey/flash-all.sh) should be read and used for the firmware update
+   ```
+   $ fastboot flash fastboot fip.bin
    ```
 
 1. issues with Ubuntu 22.04
