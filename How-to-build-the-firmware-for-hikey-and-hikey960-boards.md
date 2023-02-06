@@ -72,15 +72,17 @@
    $ sed -i s/BUILD_OPTION=DEBUG/BUILD_OPTION=RELEASE/g l-loader/build_uefi.sh
 
    # build firmwares for hikey or hikey960
+   # be sure to clean the repositories before running the scripts below
+   # otherwise the files might not work.
    $ ./build_uefi.sh hikey960
    $ ./build_uefi.sh hikey
 
    # output files for hikey firmwares
    $ ll l-loader/recovery.bin l-loader/fip.bin l-loader/l-loader.bin l-loader/prm_ptable.img
    lrwxrwxrwx 1 liuyq liuyq     51 2月   6 14:41 l-loader/fip.bin -> ../arm-trusted-firmware/build/hikey/release/fip.bin
-   -rw-rw-r-- 1 liuyq liuyq  44544 2月   6 14:41 l-loader/l-loader.bin
+   -rw-rw-r-- 1 liuyq liuyq  44544 2月   6 14:41 l-loader/l-loader.bin # BL2
    -rw-rw-r-- 1 liuyq liuyq  17408 2月   6 14:42 l-loader/prm_ptable.img # needs to be renamed to ptable-aosp-8g.img
-   -rw-rw-r-- 1 liuyq liuyq 199680 2月   6 14:41 l-loader/recovery.bin
+   -rw-rw-r-- 1 liuyq liuyq 199680 2月   6 14:41 l-loader/recovery.bin # BL1 and NS_BL1U
    $ wget https://raw.githubusercontent.com/96boards/burn-boot/master/hisi-idt.py -O l-loader/hisi-idt.py
    
    # output for hikey960: TODO
