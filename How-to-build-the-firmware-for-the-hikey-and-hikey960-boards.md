@@ -193,3 +193,52 @@
         # Copyright (c) 2017, Linaro Limited
        $
        ```
+    1. hisi-idt.py TypeError: ord() expected string of length 1, but int found
+       ```
+       $ sudo python hisi-idt.py -d /dev/ttyUSB1 --img1 recovery.bin
+       +----------------------+
+        Serial:  /dev/ttyUSB1
+        Image1:  recovery.bin
+        Image2:  
+       +----------------------+
+
+       Sending recovery.bin ...
+       hisi-idt.py:169: DeprecationWarning: tostring() is deprecated. Use tobytes() instead.
+         self.sendheadframe(length,address)
+       Traceback (most recent call last):
+         File "hisi-idt.py", line 272, in <module>
+           main(sys.argv[1:])
+         File "hisi-idt.py", line 269, in main
+           burnboot('hi3716cv200', dev, img1, img2)
+         File "hisi-idt.py", line 201, in burnboot
+           downloader.download(filename1, filename2)
+         File "hisi-idt.py", line 186, in download
+           self.senddata(data,self.bootheadaddress[self.chip])
+         File "hisi-idt.py", line 169, in senddata
+           self.sendheadframe(length,address)
+         File "hisi-idt.py", line 135, in sendheadframe
+           crc = self.calc_crc(data)
+         File "hisi-idt.py", line 91, in calc_crc
+           crc = ((crc << 8) | ord(char)) ^ self.crctable[(crc >> 8) & 0xff]
+       TypeError: ord() expected string of length 1, but int found
+       $
+       ```
+       this could be worked around with running hisi-idt.py with python2 version
+       ```
+       $ virtualenv --python=python2 /tmp/python2/
+       $ source /tmp/python2/bin/activate
+       $ /tmp/python2/bin/python ./hisi-idt.py  -d /dev/ttyUSB1 --img1 recovery.bin
+       ```
+    1. hisi-idt.py ImportError: No module named serial
+       ```
+       (python2) $ ./hisi-idt.py -d /dev/ttyUSB1 --img1 recovery.bin
+       Traceback (most recent call last):
+         File "./hisi-idt.py", line 6, in <module>
+           import serial, time
+       ImportError: No module named serial
+       (python2) $
+       ```
+       This could be resolved with pyserial module
+       ```
+       $ pip install pyserial
+       ```
