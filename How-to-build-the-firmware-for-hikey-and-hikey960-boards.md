@@ -74,7 +74,16 @@
    # build firmwares for hikey or hikey960
    $ ./build_uefi.sh hikey960
    $ ./build_uefi.sh hikey
-   $ ll ./l-loader/fip.bin
+
+   # output files for hikey firmwares
+   $ ll l-loader/recovery.bin l-loader/fip.bin l-loader/l-loader.bin l-loader/prm_ptable.img
+   lrwxrwxrwx 1 liuyq liuyq     51 2月   6 14:41 l-loader/fip.bin -> ../arm-trusted-firmware/build/hikey/release/fip.bin
+   -rw-rw-r-- 1 liuyq liuyq  44544 2月   6 14:41 l-loader/l-loader.bin
+   -rw-rw-r-- 1 liuyq liuyq  17408 2月   6 14:42 l-loader/prm_ptable.img # needs to be renamed to ptable-aosp-8g.img
+   -rw-rw-r-- 1 liuyq liuyq 199680 2月   6 14:41 l-loader/recovery.bin
+   $ wget https://raw.githubusercontent.com/96boards/burn-boot/master/hisi-idt.py -O l-loader/hisi-idt.py
+   
+   # output for hikey960: TODO
    ```
 1. deployments/update on firmware
 
@@ -91,7 +100,7 @@
     #!/bin/bash -ex
 
     firmware_dir="${1}"
-    firmware_dir="85"
+    firmware_dir="82"
     firmware_dir="$(cd ${firmware_dir}; pwd)"
     serial_dev="/dev/ttyUSB1"
 
@@ -107,10 +116,13 @@
     if echo "$@" |grep -q 4g; then
         ptable_name="ptable-aosp-4g.img"
     fi
+
+    # workaround to use python2
     dir_virenv=/tmp/work/hikey/
     virtualenv --python=python2 ${dir_virenv}
     source ${dir_virenv}/bin/activate
     pip install pyserial
+
     sudo ${dir_virenv}/bin/python2 ${firmware_dir}/hisi-idt.py -d ${serial_dev} --img1 ${firmware_dir}/recovery.bin
     #python2 ${firmware_dir}/hisi-idt.py -d ${serial_dev} --img1 ${firmware_dir}/recovery.bin
     fastboot getvar partition-size:ptable
