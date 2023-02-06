@@ -78,12 +78,45 @@
    ```
 1. deployments/update on firmware
 
-   The last commit that has the installer/hikey files is [f505336c6f1c47788d3beb9a0ed4de7aac049233](https://android.googlesource.com/device/linaro/hikey/+/f505336c6f1c47788d3beb9a0ed4de7aac049233/installer/hikey/)
-   as the next commit [da0c896d94d54e9267e18dd3201a2d98126a282f](https://android.googlesource.com/device/linaro/hikey/+/da0c896d94d54e9267e18dd3201a2d98126a282f) which is after it, the files were removed.
-   [installer/hikey/README](https://android.googlesource.com/device/linaro/hikey/+/f505336c6f1c47788d3beb9a0ed4de7aac049233/installer/hikey/README) and [installer/hikey/flash-all.sh](https://android.googlesource.com/device/linaro/hikey/+/f505336c6f1c47788d3beb9a0ed4de7aac049233/installer/hikey/flash-all.sh) should be read and used for the firmware update
-   ```
-   $ fastboot flash fastboot fip.bin
-   ```
+   NOTE:
+     * The instructions in the following description is a bit outdated, as the recovery.img is used now.
+       ```
+       The last commit that has the installer/hikey files is [f505336c6f1c47788d3beb9a0ed4de7aac049233](https://android.googlesource.com/device/linaro/hikey/+/f505336c6f1c47788d3beb9a0ed4de7aac049233/installer/hikey/) as the next commit [da0c896d94d54e9267e18dd3201a2d98126a282f](https://android.googlesource.com/device/linaro/hikey/+/da0c896d94d54e9267e18dd3201a2d98126a282f) which is after it, the files were removed. [installer/hikey/README](https://android.googlesource.com/device/linaro/hikey/+/f505336c6f1c47788d3beb9a0ed4de7aac049233/installer/hikey/README) and [installer/hikey/flash-all.sh](https://android.googlesource.com/device/linaro/hikey/+/f505336c6f1c47788d3beb9a0ed4de7aac049233/installer/hikey/flash-all.sh) should be read and used for the firmware update.
+       ```
+     * Please check the instructions from here: https://www.96boards.org/documentation/consumer/hikey/hikey620/installation/board-recovery.md.html
+     * [Here](https://images.validation.linaro.org/snapshots.linaro.org/96boards/reference-platform/components/uefi-staging/82/hikey/release/) are the available images, not the latest version though.
+
+   INSTRUCTIONS IN A SCRIPT:
+    ```
+    #!/bin/bash -ex
+
+    firmware_dir="${1}"
+    firmware_dir="85"
+    firmware_dir="$(cd ${firmware_dir}; pwd)"
+    serial_dev="/dev/ttyUSB1"
+
+    if [ -z "${firmware_dir}" ]; then
+        exit 0
+    fi
+
+    #if ! [ -e "${serial_dev}" ]; then
+    #    echo "${serial_dev} does not exist"
+    #    exit 1
+    #fi
+    ptable_name="ptable-aosp-8g.img"
+    if echo "$@" |grep -q 4g; then
+        ptable_name="ptable-aosp-4g.img"
+    fi
+    dir_virenv=/tmp/work/hikey/
+    virtualenv --python=python2 ${dir_virenv}
+    source ${dir_virenv}/bin/activate
+    pip install pyserial
+    sudo ${dir_virenv}/bin/python2 ${firmware_dir}/hisi-idt.py -d ${serial_dev} --img1 ${firmware_dir}/recovery.bin
+    #python2 ${firmware_dir}/hisi-idt.py -d ${serial_dev} --img1 ${firmware_dir}/recovery.bin
+    fastboot flash ptable ${firmware_dir}/${ptable_name}
+    fastboot flash loader ${firmware_dir}/l-loader.bin
+    fastboot flash fastboot ${firmware_dir}/fip.bin
+    ```
 
 1. issues with Ubuntu 22.04
    1. build error reported on __builtin_strncpy
