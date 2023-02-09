@@ -30,7 +30,35 @@
      https://security.google.com/settings/security/apppasswords
    - run git send-email for check
      ```sh
-     $ git send-email --suppress-cc=all --to=yongqin@linaro.org --cc=yongqin.liu@linaro.org tested-by/ --in-reply-to=CAMSo37WW9veYH6=tHqUR2pa_7YX1UuzHqLBHit60P2QyzQmCEw@mail.gmail.com --thread --no-chain-reply-to
+     $ git send-email \
+                --suppress-cc=all \   # suppress all auto cc values.
+                --to=yongqin@linaro.org \ # in format of <address>,…​  check [MAINTAINERS](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/MAINTAINERS) to see whom should be sent to
+                --cc=yongqin.liu@linaro.org \ # related person
+                tested-by/ \ # patches directory or a patchset file
+                --in-reply-to=CAMSo37WW9veYH6=tHqUR2pa_7YX1UuzHqLBHit60P2QyzQmCEw@mail.gmail.com \ # not sure if it's correct
+                --thread \ 
+                --no-chain-reply-to   
+     ```
+     description about the --in-reply-to option, not sure how to find the message-id yet
+     ```
+     --in-reply-to=<identifier>
+        Make the first mail (or all the mails with --no-thread) appear as a reply to the given Message-Id,
+        which avoids breaking threads to provide a new patch series. The second and subsequent
+        emails will be sent as replies according to the --[no-]chain-reply-to setting.
+
+        So for example when --thread and --no-chain-reply-to are specified, the second and subsequent patches
+        will be replies to the first one like in the illustration below where [PATCH v2 0/3]
+        is in reply to [PATCH 0/2]:
+
+            [PATCH 0/2] Here is what I did...
+              [PATCH 1/2] Clean up and tests
+              [PATCH 2/2] Implementation
+              [PATCH v2 0/3] Here is a reroll
+                [PATCH v2 1/3] Clean up
+                [PATCH v2 2/3] New tests
+                [PATCH v2 3/3] Implementation
+
+        Only necessary if --compose is also set. If --compose is not set, this will be prompted for.
      ```
 3. use git format-patch to generate the patches
    ```sh
