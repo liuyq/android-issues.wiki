@@ -31,7 +31,7 @@
    - run git send-email for check
      ```sh
      $ git send-email \
-                --suppress-cc=all \   # suppress all auto cc values.
+                --suppress-cc=all \   # suppress all auto cc values, which found from the patch automatically
                 --to=yongqin@linaro.org \ # in format of <address>,…​  check [MAINTAINERS](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/MAINTAINERS) to see whom should be sent to
                 --cc=yongqin.liu@linaro.org \ # related person
                 tested-by/ \ # patches directory or a patchset file
