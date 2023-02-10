@@ -30,6 +30,25 @@
      https://security.google.com/settings/security/apppasswords
    - run git send-email for check
      ```sh
+     # run checkpatch.pl to check the commit message to avoid any errors/warnings
+     $ ./scripts/checkpatch.pl 0001-thermal-drivers-hisi-Drop-second-sensor-hi3660.patch 
+     total: 0 errors, 0 warnings, 10 lines checked
+
+     0001-thermal-drivers-hisi-Drop-second-sensor-hi3660.patch has no obvious style problems and is ready for submission.
+     $
+
+     # run get_maintainer.pl to get the maintainer list
+     $ ./scripts/get_maintainer.pl 0001-thermal-drivers-hisi-Drop-second-sensor-hi3660.patch 
+     "Rafael J. Wysocki" <rafael@kernel.org> (supporter:THERMAL)
+     Daniel Lezcano <daniel.lezcano@linaro.org> (supporter:THERMAL,blamed_fixes:1/1=100%)
+     Amit Kucheria <amitk@kernel.org> (reviewer:THERMAL)
+     Zhang Rui <rui.zhang@intel.com> (reviewer:THERMAL)
+     Eduardo Valentin <edubezval@gmail.com> (blamed_fixes:1/1=100%)
+     linux-pm@vger.kernel.org (open list:THERMAL)
+     linux-kernel@vger.kernel.org (open list)
+     $
+
+     # send out the patches to the mailing list for review
      $ git send-email \
                 --suppress-cc=all \   # suppress all auto cc values, which found from the patch automatically
                 --to=yongqin@linaro.org \ # in format of <address>,…​  check [MAINTAINERS](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/MAINTAINERS) to see whom should be sent to
