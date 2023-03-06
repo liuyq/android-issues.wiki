@@ -14,7 +14,7 @@ $ git clone -b android-mainline-linaro https://android-git.linaro.org/git/kernel
 ## For hikey
 $ git clone -b android-mainline-hikey https://android-git.linaro.org/git/kernel/hikey-modules hikey-modules-linaro/hikey/android-mainline
 ## For x15
-$ git clone -b android-mainline https://android-git.linaro.org/kernel/omap-modules.git/log/?h=android-mainline omap-modules/android-mainline
+$ git clone -b android-mainline https://android-git.linaro.org/git/kernel/omap-modules omap-modules/android-mainline
 ```
 # apply out of tree patches
 ```
@@ -29,11 +29,11 @@ $ cd common && ../omap-modules/android-mainline/patchsets/apply.sh && cd -
 # building the kernel
 ```
 ## For hikey960 
-$ tools/bazel --config=release run //hikey-modules-linaro/hikey960/android-mainline:hikey960_dist -- --dist_dir=${ABS_DIR_ROOT}/out/lkft-hikey960-aosp-master-mainline-gki/vendor-kernel/dist
+$ tools/bazel run --config=release //hikey-modules-linaro/hikey960/android-mainline:hikey960_dist -- --dist_dir=${ABS_DIR_ROOT}/out/lkft-hikey960-aosp-master-mainline-gki/vendor-kernel/dist
 ## For hikey
-$ tools/bazel --config=release run //hikey-modules-linaro/hikey/android-mainline:hikey_dist -- --dist_dir=${ABS_DIR_ROOT}/out/lkft-hikey-aosp-master-mainline-gki/vendor-kernel/dist
+$ tools/bazel run --config=release //hikey-modules-linaro/hikey/android-mainline:hikey_dist -- --dist_dir=${ABS_DIR_ROOT}/out/lkft-hikey-aosp-master-mainline-gki/vendor-kernel/dist
 ## For X15
-$ tools/bazel --config=release run //omap-modules/android-mainline:x15_dist -- --dist_dir=${ABS_DIR_ROOT}/out/lkft-x15-aosp-master-mainline/vendor-kernel/dist
+$ tools/bazel run --config=release //omap-modules/android-mainline:x15_dist -- --dist_dir=${ABS_DIR_ROOT}/out/lkft-x15-aosp-master-mainline/vendor-kernel/dist
 
 ## For hikey960
 $ BUILD_CONFIG=hikey-modules-linaro/hikey960/android-mainline/build.config.hikey960 build/build.sh
