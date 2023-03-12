@@ -1,4 +1,5 @@
-# when there is a such ABI broken problem, the vendor kernel module will be failed to be loaded
+# ABI Broken
+  when there is an ABI broken problem, the vendor kernel module will be failed to be loaded
   ```
   [    6.708547][    T1] init: Loading module /lib/modules/ufs_qcom.ko with args ''
   [    6.716289][    T1] ufs_qcom: Unknown symbol ufshcd_system_freeze (err -2)
@@ -22,15 +23,16 @@
   ```
 # update the ABI symbol list for the vendor
   ```
-  # in this case android/abi_gki_aarch64_db845c will be updated
-  # as it's specified in the build.config.db845c as KMI_SYMBOL_LIST
+  ## in this case android/abi_gki_aarch64_db845c will be updated
+  ## as it's specified in the build.config.db845c as KMI_SYMBOL_LIST
   $ KMI_SYMBOL_LIST_ADD_ONLY=1 BUILD_CONFIG=common/build.config.db845c build/build_abi.sh -s
   ```
 # update the ABI representation
   ```
-  # The android/abi_gki_aarch64.xml will be updated and diff report will be printed
-  # as ABI_DEFINITION=android/abi_gki_aarch64.xml is defined in build.config.gki.aarch64
+  ## The android/abi_gki_aarch64.xml will be updated and diff report will be printed
+  ## as ABI_DEFINITION=android/abi_gki_aarch64.xml is defined in build.config.gki.aarch64
   $ BUILD_CONFIG=common/build.config.gki.aarch64 build/build_abi.sh -u
+  ...
   ABI DIFFERENCES HAVE BEEN DETECTED!
 
   3 function symbol(s) added
@@ -40,7 +42,11 @@
 
   ========================================================
    Updating expected ABI definition (android/abi_gki_aarch64.xml)
+  ...
+
+  ## out_abi/android13-5.15/dist/abi.report is the report of the above
   ```
 # why the ko failed to be loaded.
   based on the [Android Kernel ABI Monitoring](https://source.android.com/docs/core/architecture/kernel/abi-monitor) document.
   All the KMI(Kernel Module Interface) ABI symbols used for the db845c vendor kernel modules will be listed in the android/abi_gki_aarch64_db845c file, and when building the GKI kernel, the KMI symbol list file for all vendors(abi_gki_aarch64_db845c is one for the db845c build) will be used if they are defined in the ADDITIONAL_KMI_SYMBOL_LISTS list in the build.config.gki.aarch64, and only all the functions defined in such files will be public and be accessible to the vendor kos, the symbol for the functions not defined in such files will be delete and not accessible by the kernel module files, and would cause the module loading error like report above. so the update of vendor KMI symbol list file is required for such ABI broken problem.
+  Note: update for android/abi_gki_aarch64.xml is not required to resolve the ABI Broken problem, but better to update
