@@ -114,6 +114,32 @@ else
     echo "Please deploy and check if that works."
 fi
 ```
+Script to apply commits
+```
+#!/bin/bash -e
+
+git diff --staged >changes-before-patches-$(date +%Y-%m-%d-%H-%M).patch
+f_commits="/tmp/x15-commits-old-first.txt"
+f_merged="/tmp/x15-commits-merged.txt"
+number_commits=$(wc -l "${f_commits}"|awk '{print $1}')
+index=0
+while read line; do
+    if [ -z "${line}" ]; then
+        break
+    fi  
+    commit=$(echo "${line}"|awk '{print $1}')
+    word_2nd=$(echo "${line}"|awk '{print $2}')
+    if [ "X${word_2nd}" = "XMerge" ]; then
+        continue
+    fi  
+    index=$((index + 1))
+    f_patch=$(git format-patch -n1 "${commit}")
+    echo "Try to apply ${index}/${number_commits}: ${line}"
+    patch -p1 -i "${f_patch}"
+    echo "${line}" >> ${f_merged}
+    rm -fr "${f_patch}"
+done <${f_commits}
+```
 
 LAVA Job Template:
 ```yaml
