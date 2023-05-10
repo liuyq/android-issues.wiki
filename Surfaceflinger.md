@@ -39,3 +39,58 @@ int main(int, char**) {
     return 0;
 }
 ```
+
+# frameworks/native/libs/gui/SurfaceComposerClient.cpp
+* ComposerServiceAIDL::getComposerService()
+  ```
+  /*static*/ sp<gui::ISurfaceComposer> ComposerServiceAIDL::getComposerService() {
+      ComposerServiceAIDL& instance = ComposerServiceAIDL::getInstance();
+      std::scoped_lock lock(instance.mMutex);
+      if (instance.mComposerService == nullptr) {
+          if (ComposerServiceAIDL::getInstance().connectLocked()) {
+              ALOGD("ComposerServiceAIDL reconnected");
+          }
+      }
+      return instance.mComposerService;
+  }
+  ```
+* ComposerService::ComposerService()
+  ```
+  const String16 name("SurfaceFlinger");
+  mComposerService = waitForService<ISurfaceComposer>(name);
+  ```
+* SurfaceComposerClient
+  ```
+  class DefaultComposerClient: public Singleton<DefaultComposerClient> {
+      ...
+  };
+  ANDROID_SINGLETON_STATIC_INSTANCE(DefaultComposerClient);
+
+  sp<SurfaceComposerClient> SurfaceComposerClient::getDefault() {
+      return DefaultComposerClient::getComposerClient();
+  }
+  ```
+* SurfaceComposerClient::getPhysicalDisplayIds()
+  ```
+  std::vector<PhysicalDisplayId> SurfaceComposerClient::getPhysicalDisplayIds() {
+    std::vector<int64_t> displayIds;
+    std::vector<PhysicalDisplayId> physicalDisplayIds;
+    binder::Status status =
+            ComposerServiceAIDL::getComposerService()->getPhysicalDisplayIds(&displayIds);
+    if (status.isOk()) {
+        physicalDisplayIds.reserve(displayIds.size());
+        for (auto item : displayIds) {
+            auto id = DisplayId::fromValue<PhysicalDisplayId>(static_cast<uint64_t>(item));
+            physicalDisplayIds.push_back(*id);
+        }
+    }
+    return physicalDisplayIds;
+  }
+  ```
+* SurfaceComposerClient::getPrimaryPhysicalDisplayId/getInternalDisplayId, etc
+
+# where SurfaceComposerClient::getPhysicalDisplayIds is called
+* frameworks/base/core/jni/android_view_SurfaceControl.cpp    nativeGetPhysicalDisplayIds
+* frameworks/base/cmds/bootanimation/BootAnimation.cpp BootAnimation::readyToRun()/BootAnimation::parseOrientationProperty
+* frameworks/native/services/automotive/display/AutomotiveDisplayProxyService.cpp AutomotiveDisplayProxyService::getDisplayIdList
+* packages/services/Car/cpp/displayproxy/src/CarDisplayProxy.cpp  CarDisplayProxy::getDisplayIdList
