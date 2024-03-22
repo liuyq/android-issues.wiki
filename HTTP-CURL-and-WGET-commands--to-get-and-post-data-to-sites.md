@@ -1,0 +1,1 @@
+https://8gwifi.org/docs/curl.jsp#google_vignette
