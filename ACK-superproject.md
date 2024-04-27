@@ -80,5 +80,7 @@ error: Server does not allow request for unadvertised object 92619b01fa7bbaf14ea
 Fetched in submodule path 'prebuilts/bazel/linux-x86_64', but it did not contain 92619b01fa7bbaf14ea1ceab3c48033e58d83eb3. Direct fetching of that commit failed.
 $
 
+$ git clone https://mirrors.ustc.edu.cn/aosp/platform/prebuilts/build-tools
+$ mv /tmp/work/platform-build-tools/.git/ .git/modules/platform/prebuilts/build-tools
 
 ```
