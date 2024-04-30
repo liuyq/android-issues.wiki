@@ -83,4 +83,9 @@ $
 $ git clone https://mirrors.ustc.edu.cn/aosp/platform/prebuilts/build-tools
 $ mv /tmp/work/platform-build-tools/.git/ .git/modules/platform/prebuilts/build-tools
 
+$ git bisect start
+$ git bisect good aaa
+$ git bisect bad bbb # the current working directory will be checked out to commit bbb
+$ git submodule update --init --no-recommend-shallow # to update the submodules, they are not updated by the git bisect good or git bisect bad commands
+# git bisect run could be used to do some compiling or testing automatically, please check the manpage  on how to write such a script
 ```
